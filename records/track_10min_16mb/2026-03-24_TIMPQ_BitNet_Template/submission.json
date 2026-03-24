@@ -1,0 +1,10 @@
+{
+  "author": "Your Name",
+  "github_id": "your_github",
+  "name": "Record: TIMPQ + BitNet (template)",
+  "blurb": "Ternary linear layers + topology-informed mixed-precision quantization (TIMPQ) + custom FineWeb BPE tokenizer.",
+  "date": "2026-03-24T00:00:00Z",
+  "val_loss": 0.0,
+  "val_bpb": 0.0,
+  "bytes_total": 0
+}
