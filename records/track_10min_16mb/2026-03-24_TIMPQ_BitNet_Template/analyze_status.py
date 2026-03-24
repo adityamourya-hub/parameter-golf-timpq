@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -90,7 +91,7 @@ def main() -> int:
 
     all_issues: list[str] = []
 
-    _section("1 / 3  Required files")
+    _section("1 / 4  Required files")
     missing = check_files()
     if missing:
         for f in missing:
@@ -99,7 +100,7 @@ def main() -> int:
     else:
         print("  All required files present.")
 
-    _section("2 / 3  submission.json")
+    _section("2 / 4  submission.json")
     json_issues = check_submission_json()
     if json_issues:
         for issue in json_issues:
@@ -108,7 +109,7 @@ def main() -> int:
     else:
         print("  submission.json looks complete.")
 
-    _section("3 / 3  README.md placeholders")
+    _section("3 / 4  README.md placeholders")
     readme_issues = check_readme()
     if readme_issues:
         # Deduplicate by placeholder text to avoid flooding output.
@@ -121,6 +122,25 @@ def main() -> int:
         all_issues.extend(readme_issues)
     else:
         print("  No placeholders found in README.md.")
+
+    _section("4 / 4  Competitive landscape  (can I win?)")
+    competitive_script = RECORD_DIR / "competitive_analysis.py"
+    if competitive_script.exists():
+        result = subprocess.run(
+            [sys.executable, str(competitive_script)],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        # Print the competitive analysis output indented under this section.
+        for line in result.stdout.splitlines():
+            print(f"  {line}")
+        if result.returncode != 0 and result.stderr:
+            print(f"  [WARNING] competitive_analysis.py exited {result.returncode}")
+            for line in result.stderr.splitlines():
+                print(f"  {line}")
+    else:
+        print(f"  [INFO] competitive_analysis.py not found – skipping.")
 
     print()
     if all_issues:
