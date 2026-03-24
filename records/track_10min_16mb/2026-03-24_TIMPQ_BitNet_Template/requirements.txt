@@ -1,0 +1,6 @@
+numpy
+persim
+ripser
+scikit-learn
+sentencepiece
+torch
