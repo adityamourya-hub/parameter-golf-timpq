@@ -31,7 +31,13 @@ _PLACEHOLDER_GITHUB = "your_github"
 
 # Patterns that indicate an unfilled placeholder.
 PLACEHOLDER_RE = re.compile(
-    r"X\.XXXX|" + re.escape(_PLACEHOLDER_GITHUB) + r"|" + re.escape(_PLACEHOLDER_AUTHOR) + r"|\bX\b(?= layers)"
+    r"""
+    X\.XXXX                 # numeric metric placeholder
+    | your_github           # github_id placeholder
+    | Your\ Name            # author placeholder
+    | \bX\b(?=\ layers)     # layer-count placeholder
+    """,
+    re.VERBOSE,
 )
 
 
