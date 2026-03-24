@@ -55,3 +55,11 @@ Calibration: [X] FineWeb sentences, [X] perturbations per layer, Ripser maxdim=1
 ### Notes
 
 This folder is a template. Replace placeholders with measured values before submission.
+
+Run the status checker at any time to see what still needs to be filled in:
+
+```bash
+python analyze_status.py
+```
+
+The script exits with code 0 when the submission is complete and code 1 when placeholders remain.
